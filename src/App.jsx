@@ -52,7 +52,7 @@ function App() {
             <a href="#importance" className="nav-link">Why Vote?</a>
             <a href="#faq" className="nav-link">FAQ</a>
           </div>
-          <button className="btn btn-primary" onClick={() => window.open('https://voters.eci.gov.in/', '_blank')}>
+          <button aria-label="Register Now on ECI portal" className="btn btn-primary" onClick={() => window.open('https://voters.eci.gov.in/', '_blank')}>
             Register Now
           </button>
         </div>
@@ -170,6 +170,24 @@ function App() {
         </div>
       </section>
 
+      <section id="location" className="section">
+        <div className="container">
+          <h2 className="section-title">Election Commission of India</h2>
+          <div style={{ width: '100%', height: '400px', borderRadius: '12px', overflow: 'hidden', boxShadow: 'var(--shadow-md)' }}>
+            <iframe 
+              title="Election Commission of India Location"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.1643444453535!2d77.2119102150824!3d28.62483108242083!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd34c2ab1589%3A0xc6fb04c86b245e39!2sElection%20Commission%20of%20India!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+              width="100%" 
+              height="100%" 
+              style={{ border: 0 }} 
+              allowFullScreen="" 
+              loading="lazy" 
+              referrerPolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </section>
+
       <section id="faq" className="section bg-light">
         <div className="container">
           <h2 className="section-title">Frequently Asked Questions</h2>
@@ -182,6 +200,10 @@ function App() {
                 <div 
                   className="accordion-header"
                   onClick={() => toggleFaq(index)}
+                  role="button"
+                  aria-expanded={activeFaq === index}
+                  tabIndex={0}
+                  onKeyDown={(e) => { if(e.key === 'Enter') toggleFaq(index) }}
                 >
                   {faq.question}
                   {activeFaq === index ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
